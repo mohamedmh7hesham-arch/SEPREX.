@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seprex | المتجر العالمي للبوسترات والاستيكرات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+        
+        .frame-preview-container {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            background-color: #fff;
+            padding: 8px; /* Passe-partout effect */
+        }
+
+        /* بدون إطار */
+        .frame-none { 
+            border: none; 
+            padding: 0;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5); 
+        }
+
+        /* إطار أسود واقعي */
+        .frame-black { 
+            border: 14px solid #0e0e0e; 
+            outline: 1px solid #000;
+            box-shadow: 
+                0 20px 35px -10px rgba(0,0,0,0.9), 
+                inset 0 0 8px rgba(0,0,0,0.8),
+                inset 2px 2px 3px rgba(255,255,255,0.15); 
+        }
+
+        /* إطار أبيض واقعي */
+        .frame-white { 
+            border: 14px solid #dedbdb;  
+            outline: 1px solid #e4e4e7;
+            box-shadow: 
+                0 15px 30px -8px rgba(0,0,0,0.5), 
+                inset 0 0 6px rgba(0,0,0,0.2),
+                inset 1px 1px 2px rgba(0,0,0,0.1); 
+        }
+
+        /* إطار خشب واقعي */
+        /* .frame-wood { 
+            border: 14px solid #4a2c11; 
+            outline: 1px solid #2e1a0a;
+            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px, transparent 2px, transparent 5px);
+            box-shadow: 
+                0 20px 35px -8px rgba(0,0,0,0.9), 
+                inset 0 0 10px rgba(0,0,0,0.8),
+                inset 1px 1px 2px rgba(255,255,255,0.2); 
+        } */
+
+        /* إطار ذهبي واقعي */
+        /* .frame-gold { 
+            border: 14px solid #ac8825; 
+            outline: 1px solid #8c6a12;
+            background-image: linear-gradient(135deg, #d4af37 0%, #aa820a 50%, #f3e5ab 100%);
+            box-shadow: 
+                0 20px 30px -10px rgba(0, 0, 0, 0.7), 
+                inset 0 0 8px rgba(0,0,0,0.6),
+                inset 2px 2px 4px rgba(255,255,255,0.4); 
+        } */
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
+
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-zinc-950/90 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <a href="#" class="text-3xl font-black tracking-wider text-white">
+                    SEPREX<span class="text-indigo-500">.</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+                    <button onclick="filterCategory('all')" class="hover:text-white transition">الكل</button>
+                    <button onclick="filterCategory('posters')" class="hover:text-white transition">البوسترات</button>
+                    <button onclick="filterCategory('stickers')" class="hover:text-white transition">الاستيكرات</button>
+                </nav>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative bg-zinc-900 border border-zinc-800 p-3 rounded-xl hover:border-zinc-700 transition flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-indigo-400"></i>
+                    <span class="text-xs font-bold hidden sm:inline">السلة</span>
+                    <span id="cart-badge" class="bg-indigo-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10 w-full">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="text-indigo-400 text-xs font-black uppercase tracking-widest">المتجر الرسمي</span>
+                <h1 class="text-3xl md:text-4xl font-black mt-1">تصفح التشكيلة الكاملة</h1>
+            </div>
+            
+            <div class="flex items-center gap-2 bg-zinc-900 p-1.5 rounded-xl border border-zinc-800 self-start">
+                <button onclick="filterCategory('all')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-indigo-600 text-white" data-cat="all">الكل</button>
+                <button onclick="filterCategory('posters')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-cat="posters">بوسترات</button>
+                <button onclick="filterCategory('stickers')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-cat="stickers">استيكرات</button>
+            </div>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </main>
+
+    <div id="customize-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-zinc-800 w-full max-w-3xl rounded-3xl p-6 md:p-8 relative overflow-hidden">
+            <button onclick="closeModal()" class="absolute top-4 left-4 p-2 bg-zinc-800 hover:bg-zinc-700 rounded-full text-zinc-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="bg-zinc-950 p-6 rounded-2xl flex items-center justify-center min-h-[300px]">
+                    <div id="modal-preview-box" class="frame-preview-container max-w-[200px] frame-black">
+                        <img id="modal-img" src="" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span id="modal-category" class="text-xs text-indigo-400 font-bold uppercase"></span>
+                            <span id="modal-code" class="text-xs bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded font-mono"></span>
+                        </div>
+                        <h3 id="modal-title" class="text-xl font-bold mt-1"></h3>
+                    </div>
+
+                    <div id="frame-options-container">
+                        <label class="block text-xs font-bold text-zinc-400 mb-2">اختر الإطار الواقعي (Frame Style)</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="selectFrame('black', 110)" class="frame-btn p-2.5 bg-zinc-800 border border-indigo-500 rounded-xl text-xs font-bold text-right" data-frame="black">إطار أسود (110 ج.م)</button>
+                            <button onclick="selectFrame('white', 99)" class="frame-btn p-2.5 bg-zinc-800 border border-zinc-700 rounded-xl text-xs font-bold text-right" data-frame="white">إطار أبيض (99 ج.م)</button>
+                            <!-- <button onclick="selectFrame('wood', 105)" class="frame-btn p-2.5 bg-zinc-800 border border-zinc-700 rounded-xl text-xs font-bold text-right" data-frame="wood">خشب طبيعي (105 ج.م)</button>
+                            <button onclick="selectFrame('gold', 105)" class="frame-btn p-2.5 bg-zinc-800 border border-zinc-700 rounded-xl text-xs font-bold text-right" data-frame="gold">ذهبي فاخر (105 ج.م)</button> -->
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-zinc-500 block">السعر النهائي</span>
+                            <span id="modal-price" class="text-2xl font-black text-indigo-400"></span>
+                        </div>
+                        <button onclick="confirmAddToCart()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-xl font-bold text-sm transition">
+                            أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden justify-end">
+        <div class="bg-zinc-900 w-full max-w-md h-full p-6 flex flex-col justify-between border-r border-zinc-800">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-zinc-800 mb-6">
+                    <h2 class="text-lg font-bold flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-indigo-400"></i> سلة التسوق
+                    </h2>
+                    <button onclick="toggleCart()" class="p-2 hover:bg-zinc-800 rounded-lg text-zinc-400">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div id="cart-items" class="space-y-4 max-h-[60vh] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="pt-4 border-t border-zinc-800 space-y-4">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-zinc-400">الإجمالي النهائي:</span>
+                    <span id="cart-total" class="text-xl font-black text-indigo-400">0 ج.م</span>
+                </div>
+                <button onclick="openCheckoutModal()" class="w-full bg-indigo-600 hover:bg-indigo-500 py-3 rounded-xl font-bold text-sm transition">
+                    إتمام الشراء الآن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-zinc-800 w-full max-w-md rounded-3xl p-6 relative">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 left-4 p-2 bg-zinc-800 hover:bg-zinc-700 rounded-full text-zinc-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <i data-lucide="mail-check" class="text-indigo-400"></i> إتمام واستلام الطلب
+            </h3>
+            
+            <form id="order-form" onsubmit="submitOrderToEmail(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">الاسم بالكامل</label>
+                    <input type="text" id="cust-name" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-sm focus:outline-none focus:border-indigo-500" placeholder="أدخل اسمك الكامل">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">رقم الهاتف / الواتساب</label>
+                    <input type="tel" id="cust-phone" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-sm focus:outline-none focus:border-indigo-500" placeholder="010XXXXXXXX">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">العنوان التفصيلي</label>
+                    <textarea id="cust-address" required rows="2" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-sm focus:outline-none focus:border-indigo-500" placeholder="المدينة، الشارع، رقم المبنى"></textarea>
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full bg-indigo-600 hover:bg-indigo-500 py-3 rounded-xl font-bold text-sm transition mt-2 flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i> تأكيد وإرسال الطلب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="border-t border-zinc-900 bg-zinc-950 py-8 text-center text-xs text-zinc-600">
+        &copy; 2026 Seprex Global Inc. جميع الحقوق محفوظة.
+    </footer>
+
+    <script>
+        const FORMSPREE_ID = "mqerlvky"; 
+
+        const productsDB = [];
+        const posterImages = [
+            "2.jpg",
+            "1.jpg",
+            "3.jpg",
+            "7.jpg",
+            "2.jpg",
+
+        ];
+        const stickerImages = [
+        "4.jpg",
+        "5.jpg",
+        "6.jpg",
+
+        ];
+
+        for (let i = 1; i <= 7; i++) {
+            const isPoster = i % 2 !== 0;
+            productsDB.push({
+                id: i,
+                code: isPoster ? `POS-${1000 + i}` : `STK-${2000 + i}`,
+                title: isPoster ? `بوستر فني رقم #${i}` : `شيت استيكرات #${i}`,
+                category: isPoster ? 'posters' : 'stickers',
+                basePrice: isPoster ? 110 : 40,
+                image: isPoster ? posterImages[i % posterImages.length] : stickerImages[i % stickerImages.length]
+            });
+        }
+
+        let cart = [];
+        let activeProduct = null;
+        let selectedFrame = 'black';
+        let framePrice = 110;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProducts('all');
+        });
+
+        function renderProducts(category) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            const filtered = category === 'all' ? productsDB : productsDB.filter(p => p.category === category);
+
+            filtered.forEach(p => {
+                const isPoster = p.category === 'posters';
+                grid.innerHTML += `
+                    <div class="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-4 hover:border-zinc-700 transition flex flex-col justify-between">
+                        <div>
+                            <div class="h-52 bg-zinc-950 rounded-xl overflow-hidden mb-4 flex items-center justify-center p-2 relative">
+                                <span class="absolute top-2 right-2 bg-zinc-900/80 border border-zinc-700 text-zinc-300 font-mono text-[10px] px-2 py-0.5 rounded">
+                                    ${p.code}
+                                </span>
+                                <img src="${p.image}" class="max-h-full object-contain ${isPoster ? 'frame-preview-container frame-black max-h-[160px]' : ''}">
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${isPoster ? 'bg-indigo-500/10 text-indigo-400' : 'bg-pink-500/10 text-pink-400'}">
+                                ${isPoster ? 'بوستر' : 'استيكر'}
+                            </span>
+                            <h3 class="font-bold text-sm mt-2">${p.title}</h3>
+                            <p class="text-zinc-500 text-xs mt-1">${isPoster ? 'يبدأ من 99 ج.م' : '40 ج.م'}</p>
+                        </div>
+                        <button onclick="openModal(${p.id})" class="mt-4 w-full bg-zinc-800 hover:bg-indigo-600 text-zinc-200 hover:text-white py-2.5 rounded-xl font-bold text-xs transition">
+                            ${isPoster ? 'تخصيص الفريم والشراء' : 'إضافة للسلة'}
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = btn.dataset.cat === cat 
+                    ? "filter-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-indigo-600 text-white"
+                    : "filter-btn px-4 py-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white";
+            });
+            renderProducts(cat);
+        }
+
+        function openModal(id) {
+            activeProduct = productsDB.find(p => p.id === id);
+            selectedFrame = 'black';
+            framePrice = activeProduct.category === 'posters' ? 110 : 40;
+
+            document.getElementById('modal-img').src = activeProduct.image;
+            document.getElementById('modal-title').innerText = activeProduct.title;
+            document.getElementById('modal-code').innerText = activeProduct.code;
+            document.getElementById('modal-category').innerText = activeProduct.category === 'posters' ? 'بوستر فني' : 'شيت استيكر';
+
+            const frameContainer = document.getElementById('frame-options-container');
+            if (activeProduct.category === 'posters') {
+                frameContainer.style.display = 'block';
+                selectFrame('black', 110);
+            } else {
+                frameContainer.style.display = 'none';
+                document.getElementById('modal-preview-box').className = "frame-preview-container max-w-[200px] frame-none";
+                updateModalPrice(40);
+            }
+
+            document.getElementById('customize-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customize-modal').classList.add('hidden');
+        }
+
+        function selectFrame(frameStyle, price) {
+            selectedFrame = frameStyle;
+            framePrice = price;
+
+            const box = document.getElementById('modal-preview-box');
+            box.className = `frame-preview-container max-w-[200px] frame-${frameStyle}`;
+
+            document.querySelectorAll('.frame-btn').forEach(btn => {
+                if (btn.dataset.frame === frameStyle) {
+                    btn.classList.add('border-indigo-500');
+                    btn.classList.remove('border-zinc-700');
+                } else {
+                    btn.classList.remove('border-indigo-500');
+                    btn.classList.add('border-zinc-700');
+                }
+            });
+
+            updateModalPrice(price);
+        }
+
+        function updateModalPrice(price) {
+            const total = activeProduct.category === 'posters' ? price : 40;
+            document.getElementById('modal-price').innerText = `${total} ج.م`;
+        }
+
+        function confirmAddToCart() {
+            const finalPrice = activeProduct.category === 'posters' ? framePrice : 40;
+            const frameNames = {
+                'black': 'إطار أسود',
+                'white': 'إطار أبيض',
+                'wood': 'خشب طبيعي',
+                'gold': 'ذهبي فاخر'
+            };
+
+            cart.push({
+                ...activeProduct,
+                cartId: Date.now(),
+                frame: activeProduct.category === 'posters' ? frameNames[selectedFrame] : null,
+                finalPrice: finalPrice
+            });
+
+            updateCartUI();
+            closeModal();
+            toggleCart();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-badge').innerText = cart.length;
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+
+            let totalSum = 0;
+
+            cart.forEach(item => {
+                totalSum += item.finalPrice;
+                container.innerHTML += `
+                    <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="${item.image}" class="w-12 h-12 object-cover rounded-lg">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-xs">${item.title}</h4>
+                                    <span class="text-[9px] bg-zinc-800 text-zinc-400 font-mono px-1 rounded">${item.code}</span>
+                                </div>
+                                <p class="text-[10px] text-zinc-500">${item.frame ? 'نوع الإطار: ' + item.frame : 'شيت استيكر'}</p>
+                                <span class="text-xs font-bold text-indigo-400">${item.finalPrice} ج.م</span>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.cartId})" class="p-1 text-zinc-500 hover:text-red-400">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            document.getElementById('cart-total').innerText = `${totalSum} ج.م`;
+            lucide.createIcons();
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(i => i.cartId !== cartId);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+            drawer.classList.toggle('flex');
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) return alert('السلة فارغة حالياً!');
+            toggleCart();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        async function submitOrderToEmail(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerText = "جاري إرسال الطلب...";
+            submitBtn.disabled = true;
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const address = document.getElementById('cust-address').value;
+
+            let itemsSummary = cart.map((item, idx) => {
+                return `${idx + 1}. ${item.title} [الكود: ${item.code}] - ${item.frame ? 'الإطار: ' + item.frame : 'استيكر'} - السعر: ${item.finalPrice} ج.م`;
+            }).join("\n");
+
+            let totalSum = cart.reduce((sum, item) => sum + item.finalPrice, 0);
+
+            const payload = {
+                customer_name: name,
+                customer_phone: phone,
+                customer_address: address,
+                order_items: itemsSummary,
+                total_price: `${totalSum} ج.م`
+            };
+
+            try {
+                const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    alert('تم استلام طلبك بنجاح! وسنتواصل معك قريباً.');
+                    cart = [];
+                    updateCartUI();
+                    closeCheckoutModal();
+                } else {
+                    alert('حدث خطأ أثناء إرسال الطلب، يرجى المحاولة لاحقاً.');
+                }
+            } catch (error) {
+                alert('عذراً، فشل الاتصال بالخادم.');
+            } finally {
+                submitBtn.innerText = "تأكيد وإرسال الطلب";
+                submitBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
