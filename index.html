@@ -14,57 +14,32 @@
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-block;
             background-color: #fff;
-            padding: 8px; /* Passe-partout effect */
+            padding: 8px;
         }
 
-        /* بدون إطار */
         .frame-none { 
             border: none; 
             padding: 0;
             box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5); 
         }
 
-        /* إطار أسود واقعي */
         .frame-black { 
-            border: 14px solid #0e0e0e; 
-            outline: 1px solid #000;
+            border: 14px solid #161616; 
+            outline: 1px solid #181818;
             box-shadow: 
-                0 20px 35px -10px rgba(0,0,0,0.9), 
-                inset 0 0 8px rgba(0,0,0,0.8),
-                inset 2px 2px 3px rgba(255,255,255,0.15); 
+                0 20px 35px -10px rgba(0, 17, 255, 0.9), 
+                inset 0 0 8px rgb(255, 0, 0),
+                inset 2px 2px 3px rgba(212, 201, 201, 0.15); 
         }
 
-        /* إطار أبيض واقعي */
         .frame-white { 
-            border: 14px solid #dedbdb;  
-            outline: 1px solid #e4e4e7;
+            border: 14px solid #b8b8b8;  
+            outline: 1px solid #ceced0;
             box-shadow: 
-                0 15px 30px -8px rgba(0,0,0,0.5), 
-                inset 0 0 6px rgba(0,0,0,0.2),
+                0 15px 30px -8px rgb(21, 0, 255), 
+                inset 0 0 6px rgb(256, 0, 0),
                 inset 1px 1px 2px rgba(0,0,0,0.1); 
         }
-
-        /* إطار خشب واقعي */
-        /* .frame-wood { 
-            border: 14px solid #4a2c11; 
-            outline: 1px solid #2e1a0a;
-            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px, transparent 2px, transparent 5px);
-            box-shadow: 
-                0 20px 35px -8px rgba(0,0,0,0.9), 
-                inset 0 0 10px rgba(0,0,0,0.8),
-                inset 1px 1px 2px rgba(255,255,255,0.2); 
-        } */
-
-        /* إطار ذهبي واقعي */
-        /* .frame-gold { 
-            border: 14px solid #ac8825; 
-            outline: 1px solid #8c6a12;
-            background-image: linear-gradient(135deg, #d4af37 0%, #aa820a 50%, #f3e5ab 100%);
-            box-shadow: 
-                0 20px 30px -10px rgba(0, 0, 0, 0.7), 
-                inset 0 0 8px rgba(0,0,0,0.6),
-                inset 2px 2px 4px rgba(255,255,255,0.4); 
-        } */
     </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
@@ -93,16 +68,29 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-6 py-10 w-full">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-                <span class="text-indigo-400 text-xs font-black uppercase tracking-widest">المتجر الرسمي</span>
-                <h1 class="text-3xl md:text-4xl font-black mt-1">تصفح التشكيلة الكاملة</h1>
+        <div class="flex flex-col gap-4 mb-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-indigo-400 text-xs font-black uppercase tracking-widest">المتجر الرسمي</span>
+                    <h1 class="text-3xl md:text-4xl font-black mt-1">تصفح التشكيلة الكاملة</h1>
+                </div>
+                
+                <div class="flex items-center gap-2 bg-zinc-900 p-1.5 rounded-xl border border-zinc-800 self-start flex-wrap">
+                    <button onclick="filterCategory('all')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-indigo-600 text-white" data-cat="all">الكل</button>
+                    <button onclick="filterCategory('posters')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-cat="posters">جميع البوسترات</button>
+                    <button onclick="filterCategory('stickers')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-cat="stickers">الاستيكرات</button>
+                </div>
             </div>
-            
-            <div class="flex items-center gap-2 bg-zinc-900 p-1.5 rounded-xl border border-zinc-800 self-start">
-                <button onclick="filterCategory('all')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-indigo-600 text-white" data-cat="all">الكل</button>
-                <button onclick="filterCategory('posters')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-cat="posters">بوسترات</button>
-                <button onclick="filterCategory('stickers')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-cat="stickers">استيكرات</button>
+
+            <div id="poster-subcategories" class="hidden items-center gap-2 bg-zinc-900/50 p-2 rounded-xl border border-zinc-800/80 flex-wrap">
+                <span class="text-xs text-zinc-500 font-bold ml-2">أقسام البوسترات:</span>
+                <button onclick="filterSubCategory('all_posters')" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600/20 text-indigo-400 border border-indigo-500/30" data-sub="all_posters">الكل</button>
+                <button onclick="filterSubCategory('football')" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-sub="football">كرة قدم</button>
+                <button onclick="filterSubCategory('basketball')" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-sub="basketball">كرة سلة</button>
+                <button onclick="filterSubCategory('wrestling')" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-sub="wrestling">مصارعة</button>
+                <button onclick="filterSubCategory('cars')" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-sub="cars">عربيات</button>
+                <button onclick="filterSubCategory('nature')" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-sub="nature">مناظر طبيعية</button>
+                <button onclick="filterSubCategory('other')" class="sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white" data-sub="other">أخرى</button>
             </div>
         </div>
 
@@ -136,8 +124,6 @@
                         <div class="grid grid-cols-2 gap-2">
                             <button onclick="selectFrame('black', 110)" class="frame-btn p-2.5 bg-zinc-800 border border-indigo-500 rounded-xl text-xs font-bold text-right" data-frame="black">إطار أسود (110 ج.م)</button>
                             <button onclick="selectFrame('white', 99)" class="frame-btn p-2.5 bg-zinc-800 border border-zinc-700 rounded-xl text-xs font-bold text-right" data-frame="white">إطار أبيض (99 ج.م)</button>
-                            <!-- <button onclick="selectFrame('wood', 105)" class="frame-btn p-2.5 bg-zinc-800 border border-zinc-700 rounded-xl text-xs font-bold text-right" data-frame="wood">خشب طبيعي (105 ج.م)</button>
-                            <button onclick="selectFrame('gold', 105)" class="frame-btn p-2.5 bg-zinc-800 border border-zinc-700 rounded-xl text-xs font-bold text-right" data-frame="gold">ذهبي فاخر (105 ج.م)</button> -->
                         </div>
                     </div>
 
@@ -219,49 +205,312 @@
     <script>
         const FORMSPREE_ID = "mqerlvky"; 
 
-        const productsDB = [];
-        const posterImages = [
-            "2.jpg",
-            "1.jpg",
-            "3.jpg",
-            "7.jpg",
-            "2.jpg",
+        // قاعدة بيانات المنتجات محدثة بالأقسام الجديدة
+        const productsDB = [
+   
+    { 
+        id: 1, 
+        code: 'POS-1001', 
+        title: 'بوستر رونالدو - الدون', 
+        category: 'posters', 
+        subCategory: 'football', 
+        basePrice: 110, 
+        image: 'cr7.jpg' 
+    },
+{ 
+        id:2, 
+        code: 'POS-1002', 
+        title: 'بوستر ميسي - الأسطورة', 
+        category: 'posters', 
+        subCategory: 'football', 
+        basePrice: 110, 
+        image: 'missy.jpg'
+    },
+    {
+        id: 3, 
+        code: 'POS-1003', 
+        title: ' شيت استيكر لمحبي القهوه ', 
+        category: 'stickers',  
+        basePrice: 40, 
+        image: 'stickers.jpg' 
+    },
 
-        ];
-        const stickerImages = [
-        "4.jpg",
-        "5.jpg",
-        "6.jpg",
+       
+ 
+    { id: 4, 
+        code: 'POS-1004', 
+        title: 'فخر الكره العربيه', 
+        category: 'posters', 
+        subCategory: 'football', 
+        basePrice: 110, 
+        image: 'egyption king.jPG',
 
-        ];
+    },
 
-        for (let i = 1; i <= 7; i++) {
-            const isPoster = i % 2 !== 0;
-            productsDB.push({
-                id: i,
-                code: isPoster ? `POS-${1000 + i}` : `STK-${2000 + i}`,
-                title: isPoster ? `بوستر فني رقم #${i}` : `شيت استيكرات #${i}`,
-                category: isPoster ? 'posters' : 'stickers',
-                basePrice: isPoster ? 110 : 40,
-                image: isPoster ? posterImages[i % posterImages.length] : stickerImages[i % stickerImages.length]
-            });
-        }
+    {
+        id:5 , 
+        code: 'POS-1005', 
+        title: ' شيت استيكر لمستخدمين الكمبيوتر ', 
+        category: 'stickers',                         
+        basePrice:40 , 
+        image: 'error.jpg' 
+    },
+
+    {
+        id:6 , 
+        code: 'POS-1006', 
+        title: ' مايكل جوردن  ', 
+        category: 'posters', 
+        subCategory: 'basketball',                        
+        basePrice: 110, 
+        image: 'jo.jpg' 
+    },
+
+    {
+        id:7 , 
+        code: 'POS-1007', 
+        title: ' شيت استيكر الدببه التلاته ', 
+        category: 'stickers', 
+        subCategory: 'non',                        
+        basePrice: 40, 
+        image: '3dbaba.jpg' 
+    },
+
+    {
+        id: 8, 
+        code: 'POS-1008', 
+        title: ' اسطزره الكوره البرازيليه رونالدينيو ', 
+        category: 'posters', 
+        subCategory: 'football',                        
+        basePrice:110 , 
+        image: 'ronaldinho.jpg' 
+    },
+
+    {
+        id:9 , 
+        code: 'POS-1009', 
+        title: ' شيت استيكر ابيض واسود ', 
+        category: 'stickers', 
+        subCategory: 'non',                        
+        basePrice:40 , 
+        image: 'moon.jpg' 
+    },
+
+    {
+        id:10, 
+        code: 'POS-1010', 
+        title: '  استيفن كاري  ', 
+        category: 'posters', 
+        subCategory: 'basketball',                        
+        basePrice: 110, 
+        image: 'stephen.jpg' 
+    },
+
+    {
+       id:11 ,  
+       code: '1011',
+       title:'شيت استكر لكره السله',
+       category:'stickers',
+       subCategory:'non',
+       basePrice: 40,
+       image: 'استيكر سله.jpg',  
+     },
+
+    {
+       id:12 , 
+       code:'1012',
+       title:'شيت استيكر للطلاب',   
+       category:'stickers',
+       subCategory:'non',
+       basePrice: 40 ,
+       image:'طلاب.jpg'
+    },
+    {
+       id:13, 
+       code:'1013',
+       title:'جون سينا',   
+       category:'posters',
+       subCategory:'wrestling',
+       basePrice: 110 ,
+       image:'جون.jpg'
+    },
+
+    
+    {
+       id:14, 
+       code:'1014',
+       title:'  بوستر الدووون',   
+       category:'posters',
+       subCategory:'football',
+       basePrice: 110 ,
+       image:'cris.jpg'
+    },  
+
+    {
+       id:15, 
+       code:'1015',
+       title:'  بوستر هاري كين ',   
+       category:'posters',
+       subCategory:'football',
+       basePrice: 110 ,
+       image:'hary.jpg'
+    },  
+
+
+    {
+       id:16, 
+       code:'1016',
+       title:'  بوستر كاكا',   
+       category:'posters',
+       subCategory:'football',
+       basePrice: 110 ,
+       image:'kaka.jpg'
+    },  
+
+    
+    {
+       id:17, 
+       code:'1017',
+       title:' bmw m4 بوستر السياره الاكثر روعه ',   
+       category:'posters',
+       subCategory:'cars',
+       basePrice: 110 ,
+       image:'m4.jpg'
+    },  
+
+    {
+       id:18, 
+       code:'1018',
+       title:' tatum ',   
+       category:'posters',
+       subCategory:'basketball',
+       basePrice: 110 ,
+       image:'tatum.jpg'
+    },  
+
+    {
+       id:19, 
+       code:'1019',
+       title:' بوستر لامين يامال ',   
+       category:'posters',
+       subCategory:'football',
+       basePrice: 110 ,
+       image:'yamal.jpg'
+    },  
+
+    {
+       id:20, 
+       code:'1020',
+       title:' شيت استيكر لمحبي الكره  ',   
+       category:'stickers',
+       subCategory:'non',
+       basePrice: 40 ,
+       image:'kora.jpg'
+    },  
+
+    {
+       id:21, 
+       code:'1021',
+       title:' المو صلاح ',   
+       category:'posters',
+       subCategory:'football',
+       basePrice: 110 ,
+       image:'mo.jpg'
+    },  
+
+    {
+       id:22, 
+       code:'1022',
+       title:' اسطوره الدفاع مالديني',   
+       category:'posters',
+       subCategory:'football',
+       basePrice: 110 ,
+       image:'maldine.jpg'
+    },  
+    {
+       id:23, 
+       code:'1023',
+       title:' zizo  ',   
+       category:'posters',
+       subCategory:'football',
+       basePrice: 110 ,
+       image:'zizo.jpg'
+    },  
+
+    {
+       id:24, 
+       code:'1024',
+       title:'بوستر امبابي',   
+       category:'posters',
+       subCategory:'football',
+       basePrice: 110 ,
+       image:'mpape.jpg'
+    }, 
+    
+    {
+       id:25, 
+       code:'1025',
+       title:' شيت استيكر   ',   
+       category:'stickers',
+       subCategory:'non',
+       basePrice: 40 ,
+       image:'redbl.jpg'
+    },  
+    {
+       id:26, 
+       code:'1026',
+       title:' stephen curry  ',   
+       category:'posters',
+       subCategory:'bascketball',
+       basePrice: 110 ,
+       image:'114419646779295524.jpg'
+    },  
+    {
+       id:27, 
+       code:'1027',
+       title:'bascketball',   
+       category:'posters',
+       subCategory:'bascketball',
+       basePrice: 110 ,
+       image:'كره سله.jpg'
+    },  
+    
+
+];
+
 
         let cart = [];
         let activeProduct = null;
         let selectedFrame = 'black';
         let framePrice = 110;
+        let currentMainCat = 'all';
+        let currentSubCat = 'all_posters';
 
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            renderProducts('all');
+            renderProducts();
         });
 
-        function renderProducts(category) {
+        function renderProducts() {
             const grid = document.getElementById('products-grid');
             grid.innerHTML = '';
 
-            const filtered = category === 'all' ? productsDB : productsDB.filter(p => p.category === category);
+            let filtered = productsDB;
+
+            // تصفية حسب القسم الرئيسي
+            if (currentMainCat !== 'all') {
+                filtered = filtered.filter(p => p.category === currentMainCat);
+            }
+
+            // تصفية حسب القسم الفرعي (في حال اختيار قسم البوسترات)
+            if (currentMainCat === 'posters' && currentSubCat !== 'all_posters') {
+                filtered = filtered.filter(p => p.subCategory === currentSubCat);
+            }
+
+            if(filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-zinc-500">لا توجد منتجات في هذا القسم حالياً</div>`;
+                return;
+            }
 
             filtered.forEach(p => {
                 const isPoster = p.category === 'posters';
@@ -289,12 +538,44 @@
         }
 
         function filterCategory(cat) {
+            currentMainCat = cat;
+            const subContainer = document.getElementById('poster-subcategories');
+
+            // إظهار الشريط فقط عند التواجد في قسم البوسترات وإخفاؤه في باقي الحالات
+            if (cat === 'posters') {
+                subContainer.classList.remove('hidden');
+                subContainer.classList.add('flex');
+            } else {
+                subContainer.classList.remove('flex');
+                subContainer.classList.add('hidden');
+            }
+
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.className = btn.dataset.cat === cat 
                     ? "filter-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-indigo-600 text-white"
                     : "filter-btn px-4 py-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white";
             });
-            renderProducts(cat);
+
+            renderProducts();
+        }
+
+        function filterSubCategory(sub) {
+            currentSubCat = sub;
+            currentMainCat = 'posters';
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = btn.dataset.cat === 'posters' 
+                    ? "filter-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-indigo-600 text-white"
+                    : "filter-btn px-4 py-2 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white";
+            });
+
+            document.querySelectorAll('.sub-filter-btn').forEach(btn => {
+                btn.className = btn.dataset.sub === sub 
+                    ? "sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600/20 text-indigo-400 border border-indigo-500/30"
+                    : "sub-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white";
+            });
+
+            renderProducts();
         }
 
         function openModal(id) {
@@ -353,9 +634,7 @@
             const finalPrice = activeProduct.category === 'posters' ? framePrice : 40;
             const frameNames = {
                 'black': 'إطار أسود',
-                'white': 'إطار أبيض',
-                'wood': 'خشب طبيعي',
-                'gold': 'ذهبي فاخر'
+                'white': 'إطار أبيض'
             };
 
             cart.push({
